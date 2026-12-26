@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d28">
+  <meta name="description" content="A little world made with love for Hajar.">
+  <title>To Hajar ♡ — My Only Wish</title>
+  <style>
+    :root{
+      --bg:#10091d;--panel:rgba(38,23,57,.78);--pink:#ffb6d5;--rose:#f47fb4;
+      --lav:#c8a7ff;--text:#fff4fb;--muted:#d5c2df;--gold:#f8d99a;
+      --line:rgba(255,210,238,.18);--shadow:0 18px 60px rgba(0,0,0,.32)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+      background:radial-gradient(ellipse at 15% 10%,#43235f 0,transparent 34%),
+      radial-gradient(ellipse at 85% 25%,#51264e 0,transparent 30%),linear-gradient(160deg,#10091d,#1b102d 55%,#10091d);
+      min-height:100vh;overflow-x:hidden}
+    button{font:inherit}
+    a{color:inherit}
+    .stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";z-index:-1;
+      background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1px 1px at 90px 80px,#ffd6ed 98%,transparent),radial-gradient(1.5px 1.5px at 160px 140px,#d8c4ff 98%,transparent);
+      background-size:220px 190px;opacity:.42;animation:twinkle 7s ease-in-out infinite alternate}
+    .stars:before{transform:translate(70px,35px);opacity:.28;animation-duration:11s}
+    .stars:after{transform:translate(-35px,80px);opacity:.2;animation-duration:13s}
+    @keyframes twinkle{to{opacity:.12;transform:translateY(-10px)}}
+    .wrap{width:min(100% - 32px,980px);margin:auto}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+    .brand{font-weight:800;letter-spacing:.08em;color:var(--pink)}
+    .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .small-btn,.btn{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.07);
+      border-radius:999px;padding:10px 15px;cursor:pointer;transition:.2s}
+    .small-btn:hover,.btn:hover{transform:translateY(-2px);background:rgba(255,182,213,.16)}
+    .hero{min-height:76vh;display:grid;place-items:center;text-align:center;padding:48px 0 60px;position:relative}
+    .moon{position:absolute;top:9%;left:10%;width:70px;height:70px;border-radius:50%;background:#ffe7c2;
+      box-shadow:0 0 35px #ffe7c277,0 0 100px #f5b8dd44}
+    .eyebrow{color:var(--gold);letter-spacing:.16em;font-size:.78rem;text-transform:uppercase}
+    h1{font-family:Georgia,serif;font-size:clamp(3rem,11vw,6.5rem);line-height:1.04;margin:16px 0;
+      background:linear-gradient(110deg,#fff4fb,#ffafd2 45%,#d3b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:610px;margin:0 auto 25px;color:var(--muted);font-size:clamp(1rem,3vw,1.2rem);line-height:1.9}
+    .hero .btn{background:linear-gradient(110deg,#e978ae,#9974d9);border:0;padding:14px 24px;font-weight:750;box-shadow:0 12px 35px #d36ba944}
+    .hint{font-size:.8rem;color:#c7b2d1;margin-top:15px}
+    section{padding:42px 0}
+    .section-head{text-align:center;margin-bottom:24px}
+    .section-head .kicker{color:var(--gold);font-size:.78rem;letter-spacing:.13em}
+    h2{font-size:clamp(1.7rem,5vw,2.5rem);margin:7px 0;color:var(--pink)}
+    .section-head p{color:var(--muted);margin:0}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .photo{aspect-ratio:4/5;border:1px dashed #d9a8d766;border-radius:18px;overflow:hidden;position:relative;
+      display:grid;place-items:center;text-align:center;padding:12px;color:#d9c7e3;background:linear-gradient(145deg,#49305c,#241633)}
+    .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .photo span{position:relative;z-index:1;text-shadow:0 2px 10px #000}
+    .photo.has-image span{display:none}
+    .photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+    .photo small{display:block;font-size:.75rem;margin-top:6px;color:#c9b5d5}
+    .gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gift{min-height:150px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#49305c99,#241633cc);
+      color:var(--text);padding:18px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:.2s}
+    .gift:hover{transform:translateY(-4px);border-color:#ffb6d5aa}
+    .gift .emoji{font-size:2.2rem}.gift strong{color:var(--pink)}.gift small{color:var(--muted)}
+    .letter{line-height:2.05;color:#f7eaf5;font-size:1.03rem;white-space:pre-line}
+    .signature{font-family:Georgia,serif;font-size:1.5rem;color:var(--pink);margin-top:18px}
+    .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+    .time{min-width:76px;padding:12px 10px;border-radius:16px;background:#ffffff0d;border:1px solid var(--line);text-align:center}
+    .time b{display:block;font-size:1.6rem;color:var(--gold);font-variant-numeric:tabular-nums}
+    .time span{font-size:.75rem;color:var(--muted)}
+    .audio-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+    footer{text-align:center;padding:35px 0 50px;color:#bca9c9;font-size:.85rem}
+    .modal{position:fixed;inset:0;background:#080510d9;display:none;place-items:center;padding:18px;z-index:10}
+    .modal.open{display:grid}
+    .modal-card{width:min(100%,520px);background:linear-gradient(145deg,#39234f,#1b102b);border:1px solid #ffb6d555;border-radius:25px;padding:28px;text-align:center;box-shadow:var(--shadow);position:relative}
+    .modal-card .big{font-size:3rem}.modal-card h3{color:var(--pink);font-size:1.5rem;margin:10px}
+    .modal-card p{line-height:1.9;color:#f4e5f3;white-space:pre-line}
+    .close{position:absolute;top:12px;left:14px;border:0;background:transparent;color:#fff;font-size:1.5rem;cursor:pointer}
+    .hidden{display:none!important}
+    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b1b3b;border:1px solid var(--line);
+      border-radius:999px;padding:10px 16px;color:#fff;z-index:20;display:none;max-width:90%;text-align:center}
+    @media(max-width:650px){.gallery{grid-template-columns:repeat(2,1fr)}.gift-grid{grid-template-columns:repeat(2,1fr)}.moon{width:48px;height:48px;left:5%;top:6%}.hero{min-height:70vh}}
+    @media(max-width:390px){.gallery{gap:8px}.photo{border-radius:13px}.gift{min-height:135px}}
+  
+    .photo.has-image{border:1px solid #d9a8d766;background:rgba(20,10,32,.65)}
+    .photo.has-image img{object-fit:cover}
+    .photo.has-image:first-child img{object-fit:contain;background:#10091d}
+    .photo.has-image span{position:absolute;inset:auto 0 0;padding:9px 5px;text-align:center;background:linear-gradient(transparent,rgba(10,5,18,.85));font-size:.82rem}
+\n  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">♡ HAJAR'S LITTLE WORLD</div>
+      <div class="top-actions">
+        <button class="small-btn" id="langBtn" type="button">English</button>
+        <button class="small-btn" id="musicBtn" type="button">♫ تشغيل الموسيقى</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="moon"></div>
+        <div>
+          <div class="eyebrow" data-ar="إلى أجمل صدفة في حياتي" data-en="TO THE MOST BEAUTIFUL PART OF MY LIFE">إلى أجمل صدفة في حياتي</div>
+          <h1>Hajar <span style="font-size:.65em">♡</span></h1>
+          <p data-ar="في آخر ليلة من السنة، حبيت أعمل ليك عالم صغير… كل تفصيلة فيه بتقول ليك إنك غالية، وإن المسافة ما بتقدر تغيّر مكانك في قلبي." data-en="On the last night of the year, I made you a little world… every detail is here to remind you how precious you are, and how distance could never change your place in my heart.">في آخر ليلة من السنة، حبيت أعمل ليك عالم صغير… كل تفصيلة فيه بتقول ليك إنك غالية، وإن المسافة ما بتقدر تغيّر مكانك في قلبي.</p>
+          <button class="btn" id="startBtn" data-ar="افتحي مفاجأتك يا أميرتي ✨" data-en="Open your surprise, my princess ✨">افتحي مفاجأتك يا أميرتي ✨</button>
+          <div class="hint" data-ar="جهّزي قلبك… دي حاجة معمولة مخصوص عشانك." data-en="Get ready… this little surprise was made just for you.">جهّزي قلبك… دي حاجة معمولة مخصوص عشانك.</div>
+        </div>
+      </section>
+
+      <section id="memories">
+        <div class="section-head">
+          <div class="kicker">OUR LITTLE UNIVERSE</div>
+          <h2 data-ar="ذكرياتنا الحلوة" data-en="Our Sweet Memories">ذكرياتنا الحلوة</h2>
+          <p data-ar="أضيف صوركم هنا، واضغطي على أي إطار لاختيار صورة من جهازك." data-en="Add your photos here. Tap any frame to choose a picture from your phone.">أضيف صوركم هنا، واضغطي على أي إطار لاختيار صورة من جهازك.</p>
+        </div>
+        <div class="panel">
+          <div class="gallery">
+            <div class="photo has-image"><img src="photos/photo1.png" alt="لحظاتنا تحت النجوم"><span>♡ لحظتنا تحت النجوم</span></div>
+            <div class="photo has-image"><img src="photos/photo2.png" alt="ورود وحب"><span>♡ وردة ليكِ</span></div>
+            <div class="photo has-image"><img src="photos/photo3.jpg" alt="معاً في القارب"><span>♡ أماني الهادية</span></div>
+            <div class="photo has-image"><img src="photos/photo4.jpg" alt="معاً على الدرج"><span>♡ جنبك أمان</span></div>
+            <div class="photo has-image"><img src="photos/photo5.jpg" alt="ضحكتك"><span>♡ ضحكتك دنيا</span></div>
+            <div class="photo has-image"><img src="photos/photo6.png" alt="أحبك"><span>♡ I love you</span></div>
+          </div>
+          <p style="text-align:center;color:var(--muted);font-size:.82rem;margin:16px 0 0" data-ar="الصور دي جزء من مفاجأتنا، وحتظهر ليكِ من أي جهاز تفتحي منه الموقع. ❤️" data-en="Note: photos selected here are only a local preview. To show them to Hajar through the link, replace the image placeholders in the site files before publishing.">الصور دي جزء من مفاجأتنا، وحتظهر ليكِ من أي جهاز تفتحي منه الموقع. ❤️</p>
+        </div>
+      </section>
+
+      <section id="gifts">
+        <div class="section-head">
+          <div class="kicker">OPEN WITH LOVE</div>
+          <h2 data-ar="هدايا صغيرة من قلبي" data-en="Little Gifts From My Heart">هدايا صغيرة من قلبي</h2>
+          <p data-ar="كل هدية جواها كلام ما بيتقال كل يوم." data-en="Each gift holds words I don't get to say every day.">كل هدية جواها كلام ما بيتقال كل يوم.</p>
+        </div>
+        <div class="gift-grid">
+          <button class="gift" data-gift="0"><span class="emoji">💌</span><strong data-ar="رسالة حب" data-en="A love note">رسالة حب</strong><small data-ar="افتحيها" data-en="Open it">افتحيها</small></button>
+          <button class="gift" data-gift="1"><span class="emoji">🌷</span><strong data-ar="وردة ليكِ" data-en="A flower for you">وردة ليكِ</strong><small data-ar="افتحيها" data-en="Open it">افتحيها</small></button>
+          <button class="gift" data-gift="2"><span class="emoji">⭐</span><strong data-ar="أمنية" data-en="A wish">أمنية</strong><small data-ar="افتحيها" data-en="Open it">افتحيها</small></button>
+          <button class="gift" data-gift="3"><span class="emoji">🎧</span><strong data-ar="صوتي ليكِ" data-en="My voice for you">صوتي ليكِ</strong><small data-ar="افتحيها" data-en="Open it">افتحيها</small></button>
+          <button class="gift" data-gift="4"><span class="emoji">🫶</span><strong data-ar="وعد" data-en="A promise">وعد</strong><small data-ar="افتحيها" data-en="Open it">افتحيها</small></button>
+          <button class="gift" data-gift="5"><span class="emoji">🎁</span><strong data-ar="آخر مفاجأة" data-en="One last surprise">آخر مفاجأة</strong><small data-ar="افتحيها" data-en="Open it">افتحيها</small></button>
+        </div>
+      </section>
+
+      <section id="letter">
+        <div class="section-head">
+          <div class="kicker">FROM MY HEART</div>
+          <h2 data-ar="رسالة السنة الجديدة" data-en="A New Year Letter">رسالة السنة الجديدة</h2>
+        </div>
+        <div class="panel">
+          <div class="letter" id="mainLetter">هاجر… يا أجمل تفاصيل أيامي،
+
+سنة جديدة بتبدأ، وأنا ما داير أقول ليك كلام كبير وخلاص. دايرك تعرفي إن وجودك في حياتي عنده معنى خاص، وإنّي بتمنى ليك سنة مليانة راحة وفرح ونجاح وأيام حنينة.
+
+يمكن المسافة بيناتنا طويلة، لكن إنتِ حاضرة في بالي وفي دعواتي. بتمنى السنة دي تقرّب المسافات، وتدينا فرص أكتر نصنع ذكريات حلوة ونعيش لحظات كنا بنتخيلها.
+
+كل سنة وإنتِ بخير يا هاجر. ربنا يحفظ قلبك، ويكتب ليك الخير وين ما كنتِ، ويجعل أيامك أخف وأجمل.
+
+أنا ممتن لوجودك… وبتمنا ليك سنة تشبه جمال روحك.</div>
+          <div class="signature">Always with love, Mohamed ♡</div>
+        </div>
+      </section>
+
+      <section id="midnight">
+        <div class="section-head">
+          <div class="kicker">A NEW BEGINNING</div>
+          <h2 data-ar="لحظة أمنيتنا" data-en="Our New Year Moment">لحظة أمنيتنا</h2>
+          <p data-ar="كل سنة جديدة فرصة لحاجات أجمل." data-en="Every new year is a chance for something beautiful.">كل سنة جديدة فرصة لحاجات أجمل.</p>
+        </div>
+        <div class="panel" style="text-align:center">
+          <div class="countdown" aria-label="New year countdown">
+            <div class="time"><b id="days">—</b><span data-ar="يوم" data-en="Days">يوم</span></div>
+            <div class="time"><b id="hours">—</b><span data-ar="ساعة" data-en="Hours">ساعة</span></div>
+            <div class="time"><b id="minutes">—</b><span data-ar="دقيقة" data-en="Minutes">دقيقة</span></div>
+            <div class="time"><b id="seconds">—</b><span data-ar="ثانية" data-en="Seconds">ثانية</span></div>
+          </div>
+          <h2 style="font-family:Georgia,serif">Happy New Year, Hajar! ✨</h2>
+          <p style="color:var(--muted);line-height:1.9" data-ar="أمنيتي ليكِ: سنة مطمئنة، وقلب مرتاح، وأحلام بتلقى طريقها للنور. وأمنيتي لينا: أيام تجمعنا على خير." data-en="My wish for you: a peaceful year, a lighter heart, and dreams finding their way into the light. My wish for us: beautiful days that bring us closer.">أمنيتي ليكِ: سنة مطمئنة، وقلب مرتاح، وأحلام بتلقى طريقها للنور. وأمنيتي لينا: أيام تجمعنا على خير.</p>
+        </div>
+      </section>
+    </main>
+    <footer>Made with love, just for Hajar ♡ · Mohamed</footer>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div class="big" id="modalEmoji">💌</div>
+      <h3 id="modalTitle">رسالة ليكِ</h3>
+      <p id="modalText"></p>
+      <button class="btn hidden" id="voicePlayBtn" type="button">▶ استمعي لرسالتي</button>
+      <button class="btn" id="modalOk">♡</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <!-- Optional: add your own licensed/original audio file named music.mp3 beside index.html.
+       Browsers require a tap before audio can play. -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="voiceNote" preload="none">
+    <source src="voice.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const gifts = [
+      {e:"💌", ar:"رسالة حب", en:"A love note", arText:"يا هاجر، يمكن ما بعرف أرتّب الكلام كل مرة، لكن بعرف إنك غالية عندي. بحب تفاصيلك الصغيرة، ضحكتك، وطريقتك البتخلي اليوم العادي أحلى. أتمنى أكون سبب راحة وفرح ليك، زي ما وجودك بيفرق معاي.", enText:"Hajar, I may not always find the perfect words, but I know how precious you are to me. I love the little things about you, your smile, and the way you make an ordinary day feel special."},
+      {e:"🌷", ar:"وردة ليكِ", en:"A flower for you", arText:"لو كان ممكن أوصل ليك وردة بإيدي الليلة، كنت حأختار أجمل وردة وأقول ليها: دي لزولة وجودها في الدنيا وردة براها. لحدي ما نتلاقى، اعتبري الكلام دا وردة مني ليكِ.", enText:"If I could place a flower in your hands tonight, I'd choose the loveliest one and tell it: this is for someone whose presence is a flower all by itself."},
+      {e:"⭐", ar:"أمنية", en:"A wish", arText:"أمنيتي ليكِ في السنة الجديدة إن ربنا يفتح ليك أبواب الخير، ويطمّن قلبك، ويكتب ليك نجاح وفرح أكبر من توقعاتك. وتكون أيامك مليانة حاجات تستاهليها.", enText:"My wish for you this new year is that life opens kind doors for you, brings peace to your heart, and gives you more joy and success than you imagined."},
+      {e:"🎧", ar:"صوتي ليكِ", en:"My voice for you", arText:"اضغطي زر الاستماع تحت عشان تسمعي رسالتي بصوتي ❤️", enText:"Press the play button below to hear my voice message ❤️"},
+      {e:"🫶", ar:"وعد", en:"A promise", arText:"بوعدك إني أحاول أكون أوضح، أسمع أكتر، وأهتم بالتفاصيل البتفرق معاكِ. ما بوعدك بالكمال، لكن بوعدك بالصدق وبإني أتعلم وأتحسن.", enText:"I promise to communicate more clearly, listen better, and care about the little things that matter to you. I can't promise perfection, but I can promise honesty and effort."},
+      {e:"🎁", ar:"آخر مفاجأة", en:"One last surprise", arText:"المفاجأة الحقيقية ما في الموقع ولا الصور ولا الهدية… المفاجأة إن في زول قاعد من بعيد يفكر كيف يرسم ليك ابتسامة. كل سنة وإنتِ بخير يا هاجر. ❤️", enText:"The real surprise isn't the website, the photos, or the gift. It's that someone far away is thinking of ways to bring a smile to your face. Happy New Year, Hajar. ❤️"}
+    ];
+    let lang="ar";
+    const modal=document.getElementById("modal");
+    function showGift(i){
+      const g=gifts[i];
+      document.getElementById("modalEmoji").textContent=g.e;
+      document.getElementById("modalTitle").textContent=lang==="ar"?g.ar:g.en;
+      document.getElementById("modalText").textContent=lang==="ar"?g.arText:g.enText;
+      const voiceBtn=document.getElementById("voicePlayBtn");
+      voiceBtn.classList.toggle("hidden", i!==3);
+      voiceBtn.textContent=lang==="ar"?"▶ استمعي لرسالتي":"▶ Play my voice note";
+      if(i!==3){document.getElementById("voiceNote").pause();document.getElementById("voiceNote").currentTime=0;}
+      modal.classList.add("open");
+    }
+    document.getElementById("voicePlayBtn").addEventListener("click",async()=>{
+      const voice=document.getElementById("voiceNote");
+      try{
+        if(voice.paused){
+          await voice.play();
+          document.getElementById("voicePlayBtn").textContent=lang==="ar"?"Ⅱ إيقاف مؤقت":"Ⅱ Pause";
+        }else{
+          voice.pause();
+          document.getElementById("voicePlayBtn").textContent=lang==="ar"?"▶ استمعي لرسالتي":"▶ Play my voice note";
+        }
+      }catch(e){
+        toast(lang==="ar"?"ما لقيت ملف voice.mp3. ضيف التسجيل بجانب index.html وارفع الملفين للموقع.":"voice.mp3 was not found. Add it beside index.html and upload both files.");
+      }
+    });
+    document.querySelectorAll("[data-gift]").forEach(b=>b.addEventListener("click",()=>showGift(Number(b.dataset.gift))));
+    function closeModal(){
+      modal.classList.remove("open");
+      const voice=document.getElementById("voiceNote");
+      voice.pause();voice.currentTime=0;
+      document.getElementById("voicePlayBtn").textContent=lang==="ar"?"▶ استمعي لرسالتي":"▶ Play my voice note";
+    }
+    document.getElementById("closeModal").addEventListener("click",closeModal);
+    document.getElementById("modalOk").addEventListener("click",closeModal);
+    modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+    document.getElementById("startBtn").addEventListener("click",()=>document.getElementById("memories").scrollIntoView({behavior:"smooth"}));
+
+    document.querySelectorAll(".photo input").forEach(input=>{
+      input.addEventListener("change",()=>{
+        const file=input.files && input.files[0];if(!file)return;
+        const label=input.closest(".photo");const old=label.querySelector("img");if(old)old.remove();
+        const img=document.createElement("img");img.alt="Selected memory";img.src=URL.createObjectURL(file);
+        label.appendChild(img);label.classList.add("has-image");
+      });
+    });
+
+    document.getElementById("langBtn").addEventListener("click",()=>{
+      lang=lang==="ar"?"en":"ar";
+      document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+      document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
+      document.querySelectorAll("[data-ar][data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+      document.getElementById("musicBtn").textContent=lang==="ar"?"♫ تشغيل الموسيقى":"♫ Play music";
+      document.getElementById("mainLetter").textContent=lang==="ar"
+        ?"هاجر… يا أجمل تفاصيل أيامي،\n\nسنة جديدة بتبدأ، وأنا ما داير أقول ليك كلام كبير وخلاص. دايرك تعرفي إن وجودك في حياتي عنده معنى خاص، وإنّي بتمنى ليك سنة مليانة راحة وفرح ونجاح وأيام حنينة.\n\nيمكن المسافة بيناتنا طويلة، لكن إنتِ حاضرة في بالي وفي دعواتي. بتمنى السنة دي تقرّب المسافات، وتدينا فرص أكتر نصنع ذكريات حلوة ونعيش لحظات كنا بنتخيلها.\n\nكل سنة وإنتِ بخير يا هاجر. ربنا يحفظ قلبك، ويكتب ليك الخير وين ما كنتِ، ويجعل أيامك أخف وأجمل.\n\nأنا ممتن لوجودك… وبتمنا ليك سنة تشبه جمال روحك."
+        :"Hajar… the loveliest part of my days,\n\nA new year is beginning, and I don't want to offer you empty grand words. I want you to know that having you in my life means something special. I wish you a year filled with peace, joy, success, and gentle days.\n\nThe distance between us may be long, but you are close in my thoughts and prayers. I hope this year brings us closer and gives us more chances to make beautiful memories.\n\nHappy New Year, Hajar. May God protect your heart, guide you toward goodness, and make your days lighter and brighter.\n\nI'm grateful you're in my life.";
+    });
+    const audio=document.getElementById("bgMusic");
+    document.getElementById("musicBtn").addEventListener("click",async()=>{
+      try{if(audio.paused){await audio.play();document.getElementById("musicBtn").textContent=lang==="ar"?"♫ إيقاف الموسيقى":"♫ Pause music";}
+      else{audio.pause();document.getElementById("musicBtn").textContent=lang==="ar"?"♫ تشغيل الموسيقى":"♫ Play music";}}
+      catch(e){toast(lang==="ar"?"أضف ملف music.mp3 بجانب الموقع أولاً.":"Add a music.mp3 file beside index.html first.");}
+    });
+    function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",3000)}
+    function tick(){
+      const now=new Date(),target=new Date("2027-01-01T00:00:00");
+      let diff=Math.max(0,target-now);
+      const d=Math.floor(diff/86400000);diff%=86400000;
+      const h=Math.floor(diff/3600000);diff%=3600000;
+      const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);
+      document.getElementById("days").textContent=d;document.getElementById("hours").textContent=h;
+      document.getElementById("minutes").textContent=m;document.getElementById("seconds").textContent=s;
+    }
+    tick();setInterval(tick,1000);
+  </script>
+</body>
+</html>
